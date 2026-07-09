@@ -47,7 +47,9 @@ sudo apt upgrade -y
 ```
 
 ![Update Ubuntu](images/ubuntu%20update.png)
+
 ![Update Ubuntu](images/ubuntu%20update2.png)
+
 ![Upgrade Ubuntu](images/ubuntu%20upgrade.png)
 
 ### Install Node.js
@@ -58,7 +60,9 @@ To install the latest LTS version of Node.js, I first added certiificates and th
 sudo apt -y install curl dirmngr apt-transport-https lsb-release ca-certificates
 curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
 ```
+
 ![Add Certificate](images/add%20cert.png)
+
 ![Add Certificate](images/add%20repo.png)
 
 Then I installed Node.js.
@@ -68,6 +72,7 @@ sudo apt install -y nodejs
 ```
 
 ![Install Node.js](images/install%20node.png)
+
 ![Install Node.js](images/install%20node2.png)
 
 Verify the installation.
@@ -93,6 +98,7 @@ Update packages
 sudo apt update
 sudo apt install -y gnupg curl
 ```
+
 ![Verify Node.js](images/update%20packages.png)
 
 Then import the MongoDB public key
@@ -101,6 +107,7 @@ Then import the MongoDB public key
 curl -fsSL https://pgp.mongodb.com/server-8.0.asc | \
 sudo gpg --dearmor -o /usr/share/keyrings/mongodb-server-8.0.gpg
 ```
+
 ![Verify Node.js](images/add%20key.png)
 
 Add the MongoDB repository for Ubuntu 24.04
@@ -122,7 +129,9 @@ sudo apt update
 ```bash
 sudo apt install -y mongodb-org
 ```
+
 ![Verify Node.js](images/install%20mongo.png)
+
 ![Verify Node.js](images/install%20mongo2.png)
 
 ---
@@ -132,6 +141,7 @@ Check MongoDB version
 ```bash
 mongod --version
 ```
+
 ![Verify Node.js](images/mongo%20version.png)
 
 Then check the status of the MongoDB, whether it is running properly.
@@ -139,6 +149,7 @@ Then check the status of the MongoDB, whether it is running properly.
 ```bash
 sudo systemctl status mongod
 ```
+
 ![Verify Node.js](images/mongo%20version.png)
 
 Then start MongoDB and enable it to start automatically whenever the server boots. Then recheck the status.
@@ -148,6 +159,7 @@ sudo systemctl start mongod
 sudo systemctl enable mongod
 sudo systemctl status mongod
 ```
+
 ![Verify Node.js](images/mongo%20running.png)
 
 **Install Body Parser package**
@@ -155,6 +167,7 @@ sudo systemctl status mongod
 ```bash
 sudo npm install body-parser
 ```
+
 ![Verify Node.js](images/install%20bodyparser.png)
 
 
@@ -169,6 +182,7 @@ Navigate to the directory and initialise npm project on the it.
 mkdir Books && cd Books
 npm init -y
 ```
+
 ![Verify Node.js](images/install%20bodyparser.png)
 
 In the Books directory, create ***server.js*** file.
@@ -201,6 +215,7 @@ app.listen(PORT, () => {
     console.log(`Server up: http://localhost:${PORT}`);
 });
 ```
+
 ![Verify Node.js](images/serverjs%20code.png)
 
 ---
@@ -309,7 +324,9 @@ module.exports = function(app) {
 
 };
 ```
+
 ![Verify Node.js](images/routes%20code.png)
+
 ![Verify Node.js](images/routes%20code2.png)
 
 Create new folder named ***models*** in the **apps** and locate the directory.
@@ -339,6 +356,7 @@ const bookSchema = new mongoose.Schema({
 
 module.exports = mongoose.model('Book', bookSchema);
 ```
+
 ![Verify Node.js](images/code%20bookjs.png)
 
 ---
@@ -353,6 +371,7 @@ In our project root directory, create a folder named ***public.*** Create a file
 mkdir public && cd public
 nano script.js
 ```
+
 ![Verify Node.js](images/cmd%20scriptjs.png)
 
 Add the following code
@@ -404,7 +423,9 @@ angular.module('myApp', [])
         };
     });
 ```
+
 ![Verify Node.js](images/code%20scriptjs.png)
+
 ![Verify Node.js](images/code%20scriptjs2.png)
 
 ---
@@ -523,8 +544,11 @@ Then add this code
 </body>
 </html>
 ```
+
 ![Verify Node.js](images/code%20html.png)
+
 ![Verify Node.js](images/code%20html2.png)
+
 ![Verify Node.js](images/code%20html3.png)
 
 **Start Server**
@@ -533,6 +557,7 @@ On the Books directory, start the server.
 ```bash
 node server.js
 ```
+
 ![Verify Node.js](images/start%20server.png)
 
 ---
